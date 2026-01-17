@@ -1,0 +1,20 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary files
+temp_tts/
+*.log
+*.tmp
+
+# OS specific
+.DS_Store
+Thumbs.db

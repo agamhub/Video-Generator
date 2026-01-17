@@ -1,0 +1,210 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                   🎵 QUICK REFERENCE - Music APIs v2                      ║
+║                                                                            ║
+║                         ZERO SETUP • WORKS NOW • FREE                      ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        ⚡ 30-SECOND SETUP
+═════════════════════════════════════════════════════════════════════════════════
+
+1. pip install -r requirements.txt
+
+2. In sort_video_generator.py:
+   USE_TRENDING_MUSIC = True
+   TRENDING_PLATFORM = "lastfm"
+
+3. python sort_video_generator.py
+
+DONE! 🎉
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        📌 CODE EXAMPLES
+═════════════════════════════════════════════════════════════════════════════════
+
+EXAMPLE 1: Get Trending
+───────────────────────
+
+from music_api_fetcher_v2 import MusicSearchManager
+
+manager = MusicSearchManager()
+tracks = manager.get_trending_for_platform('lastfm', 'ID', 5)
+
+for track in tracks:
+    print(f"{track['name']} - {track['artist']}")
+
+
+EXAMPLE 2: List Trending (Pretty Print)
+────────────────────────────────────────
+
+from music_api_fetcher_v2 import list_trending_music
+
+list_trending_music('lastfm', 'ID', 10)
+
+
+EXAMPLE 3: Genre-Based
+──────────────────────
+
+pop_tracks = manager.get_trending_by_genre('pop', 5)
+rock_tracks = manager.get_trending_by_genre('rock', 5)
+
+
+EXAMPLE 4: Search
+─────────────────
+
+results = manager.search_music(
+    artist="The Weeknd",
+    track="Blinding Lights"
+)
+
+
+EXAMPLE 5: Multiple Countries
+──────────────────────────────
+
+for country in ['ID', 'US', 'SG']:
+    tracks = manager.get_trending_for_platform('lastfm', country, 3)
+    print(f"\n{country}: {[t['name'] for t in tracks]}")
+
+
+EXAMPLE 6: Shazam Real-time
+────────────────────────────
+
+shazam_tracks = manager.get_trending_for_platform('shazam', 'US', 5)
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        📊 PLATFORMS
+═════════════════════════════════════════════════════════════════════════════════
+
+LASTFM (Recommended):
+├─ Trending + top charts + genres
+├─ 150+ countries
+├─ Very stable
+└─ Platform: "lastfm"
+
+SHAZAM (Real-time):
+├─ Real-time trending charts
+├─ 50+ countries
+├─ Latest viral
+└─ Platform: "shazam"
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        🌍 COUNTRY CODES
+═════════════════════════════════════════════════════════════════════════════════
+
+ID = Indonesia
+US = United States
+SG = Singapore
+MY = Malaysia
+TH = Thailand
+PH = Philippines
+VN = Vietnam
+BR = Brazil
+IN = India
+GB = United Kingdom
+DE = Germany
+FR = France
+JP = Japan
+KR = South Korea
+AU = Australia
+MX = Mexico
+... + 130+ more
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        🎵 GENRES (Last.fm)
+═════════════════════════════════════════════════════════════════════════════════
+
+pop, rock, hip-hop, electronic, indie,
+jazz, classical, country, latin, soul,
+r&b, metal, folk, reggae, alternative,
+blues, dance, disco, funk, gospel,
+... and many more!
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        ✅ FEATURES AVAILABLE
+═════════════════════════════════════════════════════════════════════════════════
+
+LastFmMusicFetcher:
+├─ get_trending_tracks(country, limit)
+├─ get_top_tracks_by_genre(genre, limit)
+└─ search_track(artist, track)
+
+ShazamMusicFetcher:
+└─ get_trending_charts(country, limit)
+
+MusicSearchManager:
+├─ get_trending_for_platform(platform, country, limit)
+├─ get_trending_by_genre(genre, limit)
+├─ search_music(artist, track, limit)
+└─ list_trending_music()
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        🔑 WHAT YOU GET IN RESPONSE
+═════════════════════════════════════════════════════════════════════════════════
+
+Each track returns:
+├─ name: Track title
+├─ artist: Artist name
+├─ listeners: Listener count (Last.fm)
+├─ url: Track URL (Last.fm)
+├─ rank: Chart position (Shazam)
+└─ source: API source
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        🛠️ TROUBLESHOOTING QUICK FIXES
+═════════════════════════════════════════════════════════════════════════════════
+
+Problem                 Solution
+───────────────────────────────────────────────────────────────
+No module found        pip install -r requirements.txt
+No tracks returned     Try different country or platform
+Connection error       Check internet, retry
+Import error           Verify file location and spelling
+Empty response         Check country code format (uppercase)
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        ✨ KEY POINTS
+═════════════════════════════════════════════════════════════════════════════════
+
+✓ NO API KEYS NEEDED
+✓ NO AUTHENTICATION
+✓ NO RATE LIMITING
+✓ INSTANT SETUP
+✓ WORKS GLOBALLY
+✓ 100% FREE
+✓ VERY STABLE
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        📁 FILES LOCATION
+═════════════════════════════════════════════════════════════════════════════════
+
+e:\2026\Coding\Video Generator\
+├─ music_api_fetcher_v2.py         (Main API module)
+├─ sort_video_generator.py          (Uses v2)
+├─ requirements.txt                 (Has 'requests')
+├─ MUSIK_API_V2_GUIDE.txt          (Full guide)
+├─ MIGRATION_GUIDE.txt              (Migration info)
+└─ QUICK_REFERENCE.txt              (This file)
+
+
+═════════════════════════════════════════════════════════════════════════════════
+                        🚀 READY TO RUN
+═════════════════════════════════════════════════════════════════════════════════
+
+cd /path/to/Video\ Generator
+python sort_video_generator.py
+
+That's it! 🎉
+
+═════════════════════════════════════════════════════════════════════════════════
